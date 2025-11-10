@@ -1,0 +1,73 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1762688666349,57,Create Initial Person,201,,setUp - Создать тестовый Person 1-1,text,true,,598,506,1,1,http://localhost:8088/api/persons,54,0,12
+1762688666438,53,PUT Update Person,200,,Параллельные обновления одного Person 1-5,text,true,,584,498,10,10,http://localhost:8088/api/persons/1,53,0,2
+1762688666441,58,PUT Update Person,400,,Параллельные обновления одного Person 1-9,text,false,,598,496,9,9,http://localhost:8088/api/persons/1,57,0,2
+1762688666442,58,PUT Update Person,400,,Параллельные обновления одного Person 1-10,text,false,,599,500,9,9,http://localhost:8088/api/persons/1,56,0,2
+1762688666438,62,PUT Update Person,400,,Параллельные обновления одного Person 1-6,text,false,,598,495,7,7,http://localhost:8088/api/persons/1,62,0,1
+1762688666437,62,PUT Update Person,400,,Параллельные обновления одного Person 1-4,text,false,,599,498,7,7,http://localhost:8088/api/persons/1,62,0,1
+1762688666437,63,PUT Update Person,400,,Параллельные обновления одного Person 1-1,text,false,,599,497,6,6,http://localhost:8088/api/persons/1,63,0,2
+1762688666437,63,PUT Update Person,400,,Параллельные обновления одного Person 1-3,text,false,,598,497,6,6,http://localhost:8088/api/persons/1,63,0,1
+1762688666439,60,PUT Update Person,400,,Параллельные обновления одного Person 1-7,text,false,,599,497,6,6,http://localhost:8088/api/persons/1,60,0,1
+1762688666437,63,PUT Update Person,400,,Параллельные обновления одного Person 1-2,text,false,,599,498,4,4,http://localhost:8088/api/persons/1,63,0,1
+1762688666440,60,PUT Update Person,400,,Параллельные обновления одного Person 1-8,text,false,,597,496,4,4,http://localhost:8088/api/persons/1,59,0,1
+1762688666502,8,GET Final State,200,,tearDown - Проверить финальное состояние 1-1,text,true,,584,129,1,1,http://localhost:8088/api/persons/1,8,0,1
+1762688710257,270,Create Initial Person,201,,setUp - Создать тестовый Person 1-1,text,true,,598,506,1,1,http://localhost:8088/api/persons,267,0,12
+1762688710558,36,PUT Update Person,200,,Параллельные обновления одного Person 1-1,text,true,,584,498,10,10,http://localhost:8088/api/persons/1,36,0,1
+1762688710565,30,PUT Update Person,200,,Параллельные обновления одного Person 1-8,text,true,,583,497,9,9,http://localhost:8088/api/persons/1,30,0,1
+1762688710565,32,PUT Update Person,200,,Параллельные обновления одного Person 1-10,text,true,,586,500,8,8,http://localhost:8088/api/persons/1,31,0,1
+1762688710560,38,PUT Update Person,200,,Параллельные обновления одного Person 1-6,text,true,,583,497,7,7,http://localhost:8088/api/persons/1,38,0,1
+1762688710559,40,PUT Update Person,200,,Параллельные обновления одного Person 1-4,text,true,,581,495,6,6,http://localhost:8088/api/persons/1,40,0,1
+1762688710558,43,PUT Update Person,200,,Параллельные обновления одного Person 1-3,text,true,,585,499,5,5,http://localhost:8088/api/persons/1,43,0,1
+1762688710558,44,PUT Update Person,200,,Параллельные обновления одного Person 1-2,text,true,,585,499,4,4,http://localhost:8088/api/persons/1,44,0,1
+1762688710560,44,PUT Update Person,200,,Параллельные обновления одного Person 1-5,text,true,,584,498,3,3,http://localhost:8088/api/persons/1,44,0,0
+1762688710561,44,PUT Update Person,200,,Параллельные обновления одного Person 1-7,text,true,,583,497,2,2,http://localhost:8088/api/persons/1,44,0,2
+1762688710565,42,PUT Update Person,200,,Параллельные обновления одного Person 1-9,text,true,,584,498,1,1,http://localhost:8088/api/persons/1,42,0,1
+1762688710608,3,GET Final State,200,,tearDown - Проверить финальное состояние 1-1,text,true,,584,129,1,1,http://localhost:8088/api/persons/1,3,0,0
+1762688750265,282,Create Initial Person,201,,setUp - Создать тестовый Person 1-1,text,true,,598,506,1,1,http://localhost:8088/api/persons,279,0,12
+1762688750580,37,PUT Update Person,200,,Параллельные обновления одного Person 1-5,text,true,,584,498,10,10,http://localhost:8088/api/persons/1,37,0,1
+1762688750578,53,PUT Update Person,400,,Параллельные обновления одного Person 1-1,text,false,,599,498,9,9,http://localhost:8088/api/persons/1,52,0,1
+1762688750584,47,PUT Update Person,400,,Параллельные обновления одного Person 1-9,text,false,,599,498,9,9,http://localhost:8088/api/persons/1,46,0,1
+1762688750578,53,PUT Update Person,400,,Параллельные обновления одного Person 1-2,text,false,,599,497,9,9,http://localhost:8088/api/persons/1,52,0,1
+1762688750585,46,PUT Update Person,400,,Параллельные обновления одного Person 1-10,text,false,,599,499,9,9,http://localhost:8088/api/persons/1,45,0,1
+1762688750582,48,PUT Update Person,400,,Параллельные обновления одного Person 1-7,text,false,,599,498,9,9,http://localhost:8088/api/persons/1,48,0,0
+1762688750582,48,PUT Update Person,400,,Параллельные обновления одного Person 1-6,text,false,,599,497,9,9,http://localhost:8088/api/persons/1,48,0,1
+1762688750584,46,PUT Update Person,400,,Параллельные обновления одного Person 1-8,text,false,,599,498,8,8,http://localhost:8088/api/persons/1,46,0,0
+1762688750579,52,PUT Update Person,400,,Параллельные обновления одного Person 1-3,text,false,,599,498,9,9,http://localhost:8088/api/persons/1,51,0,1
+1762688750580,50,PUT Update Person,400,,Параллельные обновления одного Person 1-4,text,false,,599,497,9,9,http://localhost:8088/api/persons/1,50,0,1
+1762688750632,4,GET Final State,200,,tearDown - Проверить финальное состояние 1-1,text,true,,584,129,1,1,http://localhost:8088/api/persons/1,4,0,0
+1762695204212,363,Create Initial Person,201,,setUp - Создать тестовый Person 1-1,text,true,,598,506,1,1,http://localhost:8088/api/persons,359,0,15
+1762695204625,42,PUT Update Person,200,,Параллельные обновления одного Person 1-7,text,true,,584,498,10,10,http://localhost:8088/api/persons/1,42,0,2
+1762695204616,84,PUT Update Person,400,,Параллельные обновления одного Person 1-3,text,false,,599,498,9,9,http://localhost:8088/api/persons/1,84,0,1
+1762695204628,72,PUT Update Person,400,,Параллельные обновления одного Person 1-10,text,false,,599,499,9,9,http://localhost:8088/api/persons/1,72,0,2
+1762695204615,85,PUT Update Person,400,,Параллельные обновления одного Person 1-1,text,false,,599,498,9,9,http://localhost:8088/api/persons/1,84,0,2
+1762695204620,81,PUT Update Person,400,,Параллельные обновления одного Person 1-4,text,false,,599,497,6,6,http://localhost:8088/api/persons/1,81,0,5
+1762695204626,76,PUT Update Person,400,,Параллельные обновления одного Person 1-8,text,false,,599,498,6,6,http://localhost:8088/api/persons/1,75,0,1
+1762695204627,75,PUT Update Person,400,,Параллельные обновления одного Person 1-9,text,false,,599,498,5,5,http://localhost:8088/api/persons/1,74,0,1
+1762695204621,81,PUT Update Person,400,,Параллельные обновления одного Person 1-5,text,false,,599,497,4,4,http://localhost:8088/api/persons/1,78,0,3
+1762695204624,78,PUT Update Person,400,,Параллельные обновления одного Person 1-6,text,false,,599,498,2,2,http://localhost:8088/api/persons/1,78,0,1
+1762695204617,86,PUT Update Person,400,,Параллельные обновления одного Person 1-2,text,false,,599,498,1,1,http://localhost:8088/api/persons/1,85,0,1
+1762695204704,4,GET Final State,200,,tearDown - Проверить финальное состояние 1-1,text,true,,584,129,1,1,http://localhost:8088/api/persons/1,4,0,0
+1762695833564,203,Create Initial Person,201,,setUp - Создать тестовый Person 1-1,text,true,,598,506,1,1,http://localhost:8088/api/persons,201,0,12
+1762695833800,42,PUT Update Person,200,,Параллельные обновления одного Person 1-2,text,true,,584,498,10,10,http://localhost:8088/api/persons/1,42,0,0
+1762695833800,58,PUT Update Person,400,,Параллельные обновления одного Person 1-4,text,false,,599,497,9,9,http://localhost:8088/api/persons/1,57,0,0
+1762695833805,53,PUT Update Person,400,,Параллельные обновления одного Person 1-9,text,false,,599,498,9,9,http://localhost:8088/api/persons/1,52,0,1
+1762695833801,57,PUT Update Person,400,,Параллельные обновления одного Person 1-6,text,false,,598,497,9,9,http://localhost:8088/api/persons/1,57,0,1
+1762695833799,59,PUT Update Person,400,,Параллельные обновления одного Person 1-1,text,false,,597,496,8,8,http://localhost:8088/api/persons/1,59,0,1
+1762695833806,52,PUT Update Person,400,,Параллельные обновления одного Person 1-10,text,false,,599,500,8,8,http://localhost:8088/api/persons/1,52,0,1
+1762695833799,60,PUT Update Person,400,,Параллельные обновления одного Person 1-3,text,false,,597,496,5,5,http://localhost:8088/api/persons/1,59,0,1
+1762695833804,54,PUT Update Person,400,,Параллельные обновления одного Person 1-8,text,false,,599,497,5,5,http://localhost:8088/api/persons/1,53,0,1
+1762695833801,58,PUT Update Person,400,,Параллельные обновления одного Person 1-7,text,false,,597,496,2,2,http://localhost:8088/api/persons/1,58,0,2
+1762695833801,59,PUT Update Person,400,,Параллельные обновления одного Person 1-5,text,false,,599,496,1,1,http://localhost:8088/api/persons/1,58,0,2
+1762695833861,7,GET Final State,200,,tearDown - Проверить финальное состояние 1-1,text,true,,584,129,1,1,http://localhost:8088/api/persons/1,6,0,0
+1762695998666,201,Create Initial Person,201,,setUp - Создать тестовый Person 1-1,text,true,,597,506,1,1,http://localhost:8088/api/persons,198,0,12
+1762695998899,42,PUT Update Person,200,,Параллельные обновления одного Person 1-1,text,true,,582,497,10,10,http://localhost:8088/api/persons/1,42,0,1
+1762695998900,45,PUT Update Person,200,,Параллельные обновления одного Person 1-3,text,true,,582,497,9,9,http://localhost:8088/api/persons/1,44,0,1
+1762695998905,41,PUT Update Person,200,,Параллельные обновления одного Person 1-8,text,true,,583,498,8,8,http://localhost:8088/api/persons/1,41,0,2
+1762695998905,42,PUT Update Person,200,,Параллельные обновления одного Person 1-9,text,true,,581,496,7,7,http://localhost:8088/api/persons/1,42,0,0
+1762695998902,47,PUT Update Person,200,,Параллельные обновления одного Person 1-6,text,true,,583,498,6,6,http://localhost:8088/api/persons/1,47,0,2
+1762695998908,43,PUT Update Person,200,,Параллельные обновления одного Person 1-10,text,true,,585,500,5,5,http://localhost:8088/api/persons/1,42,0,1
+1762695998900,51,PUT Update Person,200,,Параллельные обновления одного Person 1-4,text,true,,582,497,5,5,http://localhost:8088/api/persons/1,50,0,1
+1762695998900,53,PUT Update Person,200,,Параллельные обновления одного Person 1-2,text,true,,583,498,3,3,http://localhost:8088/api/persons/1,52,0,1
+1762695998902,51,PUT Update Person,200,,Параллельные обновления одного Person 1-5,text,true,,582,497,2,2,http://localhost:8088/api/persons/1,50,0,1
+1762695998903,53,PUT Update Person,200,,Параллельные обновления одного Person 1-7,text,true,,583,498,1,1,http://localhost:8088/api/persons/1,53,0,1
+1762695998957,4,GET Final State,200,,tearDown - Проверить финальное состояние 1-1,text,true,,592,129,1,1,http://localhost:8088/api/persons/1,4,0,0
