@@ -16,7 +16,7 @@ h2 {
     margin-bottom: 1rem;
 }
 
-/* Секция загрузки файла */
+
 .upload-section {
     background: white;
     border-radius: 8px;
@@ -92,7 +92,6 @@ input[type="file"] {
     background: #f8f9fa;
 }
 
-/* Статус бейджи */
 .status-badge {
     display: inline-block;
     padding: 0.25rem 0.75rem;
@@ -143,7 +142,6 @@ input[type="file"] {
     margin-top: 0.25rem;
 }
 
-/* Кнопки */
 .btn {
     padding: 0.5rem 1rem;
     border: none;

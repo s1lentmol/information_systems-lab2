@@ -17,6 +17,7 @@ import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
 
 @Service
 @Slf4j
@@ -90,19 +91,22 @@ public class ImportService {
         log.info("[PROCESS] Объектов: {}, батчей: {}", dtos.size(), batches.size());
         
         int workers = 1; // Начинаем с 1 воркера
-        ExecutorService executor = Executors.newFixedThreadPool(1);
+        ExecutorService executor = createNamedThreadPool(1);
+        log.info("[THREAD-POOL] Создан пул воркеров: {} потоков", workers);
         boolean scaled = false;
         
         try {
             for (List<PersonImportDto> batch : batches) {
                 // Если импорт идёт дольше 3 сек, увеличиваем воркеров до MAX_WORKERS
                 if (!scaled && System.currentTimeMillis() - startTime > SLOW_THRESHOLD_MS) {
+                    log.warn("[SCALE] Увеличили воркеров до {}", MAX_WORKERS);
+                    log.warn("[THREAD-POOL] Останавливаем пул с {} воркерами", workers);
                     executor.shutdown();
                     executor.awaitTermination(1, TimeUnit.SECONDS);
                     workers = MAX_WORKERS;
-                    executor = Executors.newFixedThreadPool(MAX_WORKERS);
+                    executor = createNamedThreadPool(MAX_WORKERS);
+                    log.info("[THREAD-POOL] Создан новый пул: {} воркеров", MAX_WORKERS);
                     scaled = true;
-                    log.warn("[SCALE] Увеличили воркеров до {}", MAX_WORKERS);
                 }
                 
                 // Обрабатываем батч параллельно
@@ -114,6 +118,7 @@ public class ImportService {
                     workers, System.currentTimeMillis() - startTime);
             return workers;
         } finally {
+            log.info("[THREAD-POOL] Завершаем пул воркеров");
             executor.shutdown();
             executor.awaitTermination(10, TimeUnit.SECONDS);
         }
@@ -121,15 +126,27 @@ public class ImportService {
 
     // Параллельная обработка одного батча
     private List<Person> processBatch(List<PersonImportDto> batch, ExecutorService executor) throws Exception {
+        log.info("[BATCH] Обработка батча: {} объектов", batch.size());
+        
         List<Callable<Person>> tasks = new ArrayList<>();
-        for (PersonImportDto dto : batch) {
-            tasks.add(() -> convertToEntity(dto));
+        for (int i = 0; i < batch.size(); i++) {
+            final int index = i;
+            final PersonImportDto dto = batch.get(i);
+            tasks.add(() -> {
+                String threadName = Thread.currentThread().getName();
+                //log.debug("[{}] Начинаю обработку объекта #{}: {}", threadName, index, dto.getName());
+                Person person = convertToEntity(dto);
+                log.debug("[{}] Завершил обработку объекта #{}: {}", threadName, index, dto.getName());
+                return person;
+            });
         }
         
         List<Person> result = new ArrayList<>();
         for (Future<Person> future : executor.invokeAll(tasks)) {
             result.add(future.get());
         }
+        
+        log.info("[BATCH] Батч обработан, собираем результаты");
         return result;
     }
 
@@ -157,7 +174,7 @@ public class ImportService {
     private Person convertToEntity(PersonImportDto dto) {
         // Имитация сложной обработки
         try {
-            Thread.sleep(0, 100000);
+            Thread.sleep(0, 100000); // 100 микросекунд
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
@@ -263,5 +280,20 @@ public class ImportService {
             batches.add(list.subList(i, Math.min(i + batchSize, list.size())));
         }
         return batches;
+    }
+    
+    private ExecutorService createNamedThreadPool(int nThreads) {
+        ThreadFactory namedThreadFactory = new ThreadFactory() {
+            private final AtomicInteger threadNumber = new AtomicInteger(1);
+            
+            @Override
+            public Thread newThread(Runnable r) {
+                Thread thread = new Thread(r);
+                thread.setName("ImportWorker-" + threadNumber.getAndIncrement());
+                return thread;
+            }
+        };
+        
+        return Executors.newFixedThreadPool(nThreads, namedThreadFactory);
     }
 }
